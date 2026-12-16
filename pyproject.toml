@@ -1,0 +1,55 @@
+[project]
+name = "arm-budget-reports"
+version = "0.3.2"
+description = "Reproducible collector and trilingual DuckDB database of Armenian state budget documents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb>=1.1",
+    "fonttools>=4.40",
+    "lxml>=5.0",
+    "pdfplumber>=0.11",
+    "py7zr>=0.22",
+    "requests>=2.31",
+    "truststore>=0.10; platform_system == 'Darwin'",
+    "xlrd>=2.0",
+    "zstandard>=0.23",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5"]
+local-translate = [
+    "ctranslate2>=4.4",
+    "sacremoses>=0.1",
+    "sentencepiece>=0.2",
+    "torch>=2.2",
+    "transformers>=4.44,<6",
+]
+notebook = [
+    "ipykernel>=6",
+    "jupyterlab>=4",
+    "matplotlib>=3.8",
+    "nbclient>=0.10",
+    "nbformat>=5.9",
+    "pandas>=2.0",
+]
+
+[project.scripts]
+arm-budget-reports = "arm_budget_reports.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+arm_budget_reports = ["glyph_outlines.json"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+ignore = ["BLE001"]

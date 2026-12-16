@@ -1,0 +1,4 @@
+# The source archive (about 1 GB) is skipped by default; fetch it with
+# git lfs pull --include="data/raw/**" --exclude=""
+[lfs]
+	fetchexclude = data/raw/**
