@@ -116,4 +116,8 @@ make notebook   # выполнить все три без браузера и с
 
 Подробнее: [база данных](docs/ru/database.md), [источники](docs/ru/sources.md), [форматы файлов](docs/ru/files.md), [качество](docs/ru/data_quality.md), [сопровождение](docs/ru/maintenance.md), [словарь данных](docs/data_dictionary.md).
 
-Права на исходные документы принадлежат их издателю. Проект сохраняет ссылки и контрольные суммы и не заменяет официальные публикации.
+## Лицензия
+
+- Код (`src/`, `scripts/`, `sql/`, `Makefile` и ячейки с кодом в тетрадках) распространяется по [лицензии MIT](LICENSE).
+- Данные и документация (база и её слепки, `data/catalog/`, `data/translations/` и `docs/`) распространяются по лицензии [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA). При использовании указывайте: Armenia state budget reports, Open Data Armenia, <https://github.com/opendataam/arm-budget-reports>.
+- Исходные документы в `data/raw/` опубликованы Министерством финансов Армении, и эти лицензии на них не распространяются: права на них принадлежат издателю. Проект сохраняет ссылки и контрольные суммы и не заменяет официальные публикации.

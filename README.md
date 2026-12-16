@@ -100,4 +100,8 @@ All notebooks connect read-only and demonstrate source coverage, formats, transl
 
 See [database design](docs/en/database.md), [sources](docs/en/sources.md), [source formats](docs/en/files.md), [data quality](docs/en/data_quality.md), [maintenance](docs/en/maintenance.md) and the [data dictionary](docs/data_dictionary.md).
 
-Source-document rights remain with their publisher. This project preserves URLs and checksums and does not replace official publications.
+## License
+
+- Code (`src/`, `scripts/`, `sql/`, `Makefile` and the code cells of the notebooks) is licensed under the [MIT License](LICENSE).
+- Data and documentation (the database and its snapshots, `data/catalog/`, `data/translations/` and `docs/`) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA). Credit them as: Armenia state budget reports, Open Data Armenia, <https://github.com/opendataam/arm-budget-reports>.
+- The source documents in `data/raw/` are published by Armenia's Ministry of Finance and are not covered by these licenses: their rights remain with the publisher. This project preserves URLs and checksums and does not replace official publications.

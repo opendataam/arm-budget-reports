@@ -5,6 +5,7 @@
 - `value_basis` matches its words from the start of a word. As bare substrings, «աճ» (growth) marked columns about anti-epidemic centres, job fairs, branch offices, auctions and cumulative quarters as `ratio`, «փաստ» (fact) and «կատարողական» (execution) marked programmes about documents, lawyers and the penitentiary system as `actual`, and «նախագծ» (draft) marked design works as `draft`. About 38 thousand non-duplicate observations lose a wrong basis (18 thousand `ratio`, 11 thousand `actual`, 8 thousand `draft`).
 - README advises excluding the 2027 methodological templates (`family = 'methodology'`); the data quality notes describe percentages printed as fractions.
 - The repository is prepared for GitHub: Parquet tables, the compressed database, the translation memory and the source archive are stored in Git LFS, and the source archive is skipped by default (`.lfsconfig`). README explains how to clone, restore the database and fetch the sources.
+- Licenses: code under MIT (`LICENSE`), data and documentation under CC BY 4.0 (`LICENSE-DATA`); the source documents in `data/raw/` keep their publisher's rights.
 
 ## 0.3.1
 
