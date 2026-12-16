@@ -19,7 +19,7 @@
 
 ```bash
 git lfs install
-git clone <repository URL>
+git clone https://github.com/opendataam/arm-budget-reports.git
 cd arm-budget-reports
 make install
 make decompress
