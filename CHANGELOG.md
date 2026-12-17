@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3
+
+- Every NLLB-200 translation the database uses is translated again by TranslateGemma 12B: 42,490 fields of 25.6 thousand labels and 16.9 thousand components of hierarchical labels, which are composed again. NLLB-200 often answered a short Armenian label with an invented sentence ("Money (thousands of dollars)" for "Amount (thousand drams)", "What is the meaning of this?" for programme codes, a Bible verse for a company name). Database labels changed: 48,309 English (with composed hierarchical labels), 175 Armenian (from English sources) and 41 Russian; no label lost a translation, and no row label of an observation is turned into an unasked question any more (628 in 0.3.2).
+- `make translate-lmstudio REDO=METHOD REDO_ALL=1` (`translate --redo-all-labels`) applies `REDO` to every label of the database and to the components of its hierarchical labels; outside the core and `MIN_OBSERVATIONS` scope only the fields of the `REDO` methods are translated again. A redo keeps the other fields of a label: the `proper_name_original` and `source_preserved_fragment` rules no longer replace a label's existing translations with its source when one of its fields is cleared.
+- The hallucination check recognises Armenian questions, which carry the question mark `՞` over a word rather than at the end, start with an interrogative word or contain `արդյոք`; 70 of 74 fields that kept their source text, mostly questions in methodological documents, are translated.
+- `make prune-translations` drops translation-memory rows the database no longer uses, left by earlier extractions: 390,326 of 555,264 rows, `labels.csv` 353 → 106 MB.
+
 ## 0.3.2
 
 - `value_basis` matches its words from the start of a word. As bare substrings, «աճ» (growth) marked columns about anti-epidemic centres, job fairs, branch offices, auctions and cumulative quarters as `ratio`, «փաստ» (fact) and «կատարողական» (execution) marked programmes about documents, lawyers and the penitentiary system as `actual`, and «նախագծ» (draft) marked design works as `draft`. About 38 thousand non-duplicate observations lose a wrong basis (18 thousand `ratio`, 11 thousand `actual`, 8 thousand `draft`).

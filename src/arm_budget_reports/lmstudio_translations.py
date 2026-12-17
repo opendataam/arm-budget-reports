@@ -59,6 +59,10 @@ PROMPT_ECHO_RE = re.compile(
     r"|unable to translate|cannot translate|не могу перевести|невозможно перевести|русский перевод:|армянский текст:")
 
 
+# Armenian puts its question mark (՞) over the stressed word, not at the end, and headings ask without any mark at all.
+QUESTION_RE = re.compile(r"[?՞]|^[\W\d_]*(?:ինչ|ով|ում|որքան|որտեղ|երբ)|(?<!\w)արդյոք(?!\w)", re.IGNORECASE)
+
+
 class RejectedTranslation(ValueError):
     """The model answered, but not with a usable translation."""
 
@@ -73,7 +77,7 @@ def is_suspicious(source: str, value: str) -> bool:
     or an answer far longer than the label, such as a guessed expansion of an abbreviation."""
     if not value:
         return True
-    if value.rstrip().endswith("?") and not source.rstrip().endswith(("?", "՞")):
+    if value.rstrip().endswith("?") and not QUESTION_RE.search(source):
         return True
     if PROMPT_ECHO_RE.search(value) and not PROMPT_ECHO_RE.search(source):
         return True

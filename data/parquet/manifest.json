@@ -1,14 +1,14 @@
 {
-  "created_at": "2026-12-16T06:45:41+00:00",
+  "created_at": "2026-12-17T04:51:47+00:00",
   "duckdb": {
     "path": "arm_budget_reports.duckdb",
     "size_bytes": 1712336896,
-    "sha256": "64723e73093355a11a0a3f09bdc77d2aa787e51b117d0cc58dfcdf6a3b1aaeea"
+    "sha256": "f57639c07df2d92569e12a3ae85a8740e4b02f123863a00e24e20fb52606bfcb"
   },
   "compressed_duckdb": {
     "path": "arm_budget_reports.duckdb.zst",
-    "size_bytes": 209921528,
-    "sha256": "7fe812ac7bf753b962dd35ff3a72376d5cc408c68bdc653cf186b9d255964475",
+    "size_bytes": 209871443,
+    "sha256": "9db922f302d458f6c3e7e2871a8dd544af87477dd2101690b1f681b51dc26a96",
     "compression": "zstd-19"
   },
   "objects": [
@@ -306,8 +306,8 @@
           "type": "BOOLEAN"
         }
       ],
-      "size_bytes": 16252,
-      "sha256": "36bb787cae43733dafb071440033c2b57a6e424891807c64b4fd5b3237ecba0d"
+      "size_bytes": 16279,
+      "sha256": "ae9907468cf057d3019403867059659ab55c8afa39bc4e2a2efdbe41c2ce94ed"
     },
     {
       "name": "meta_language",
@@ -646,8 +646,8 @@
           "type": "BOOLEAN"
         }
       ],
-      "size_bytes": 18225896,
-      "sha256": "a11c59417d9e37fde06af4dc313cfd5b5351b34d1d33edc317cc2229fec44d6d"
+      "size_bytes": 18139403,
+      "sha256": "f1fa92da6b939cfa1aa63cc7d53e7f1b3edc6652a99cc4899f7f7c2f1358e0cd"
     },
     {
       "name": "v_budget_observation",
@@ -855,8 +855,8 @@
           "type": "DOUBLE"
         }
       ],
-      "size_bytes": 103027398,
-      "sha256": "f83f6d6fd3af8d8fbb57dae16da589aabc792f0d7be893c74eb7b25872ff0479"
+      "size_bytes": 102866062,
+      "sha256": "e6ce0fb389328108ada866c92ba55e69e573bf71a98575b1576c6eb335ecdfee"
     },
     {
       "name": "v_source_file",
@@ -1073,8 +1073,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 63809352,
-      "sha256": "8599099d11fc4dcd09f5201a999c099f56921647f2010bebc7cf6cab318dd726"
+      "size_bytes": 63797230,
+      "sha256": "96ed0d2cd1542e38af7284327e7f74bca407e42e1501f6923baff243029d8205"
     }
   ]
 }

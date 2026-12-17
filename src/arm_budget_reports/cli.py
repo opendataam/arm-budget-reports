@@ -19,6 +19,9 @@ def main() -> None:
                            help="translate again the core fields produced by METHOD, e.g. nllb200_ct2_int8_hy_en")
     translate.add_argument("--min-observations", type=int, metavar="N",
                            help="also translate labels outside the core dictionary used by at least N observations")
+    translate.add_argument("--redo-all-labels", action="store_true",
+                           help="apply --redo to every label of the database, not only the core and --min-observations labels")
+    commands.add_parser("prune-translations", help="drop translation-memory rows the database does not use")
     refresh = commands.add_parser("refresh-translations")
     refresh.add_argument("--allow-incomplete", action="store_true", help="publish even if some core labels lack a translation")
     commands.add_parser("qc")
@@ -45,7 +48,10 @@ def main() -> None:
     elif args.command == "translate":
         from .translations import translate
         result = translate(offline=args.offline, local=args.local, lmstudio=args.lmstudio, redo=args.redo,
-                           min_observations=args.min_observations)
+                           min_observations=args.min_observations, redo_all_labels=args.redo_all_labels)
+    elif args.command == "prune-translations":
+        from .translations import prune_labels
+        result = prune_labels()
     elif args.command == "refresh-translations":
         from .refresh import refresh_translations
         result = refresh_translations(allow_incomplete=args.allow_incomplete)

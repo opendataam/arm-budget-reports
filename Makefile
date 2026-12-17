@@ -9,7 +9,7 @@ LMSTUDIO_FALLBACK_MODEL ?=
 LMSTUDIO_URL ?= http://127.0.0.1:1234/v1
 LMSTUDIO_WORKERS ?= 2
 
-.PHONY: help install install-local-translate prepare-local-translate all catalog fetch extract build translate translate-local translate-lmstudio refresh-translations docs notebooks-generate notebook lab snapshot decompress qc lint clean
+.PHONY: help install install-local-translate prepare-local-translate all catalog fetch extract build translate translate-local translate-lmstudio refresh-translations prune-translations docs notebooks-generate notebook lab snapshot decompress qc lint clean
 
 help:
 	@echo "make install    create $(VENV) and install the package"
@@ -20,7 +20,8 @@ help:
 	@echo "make build      rebuild DuckDB from the local source snapshot"
 	@echo "make translate  fill missing core hy/en/ru translations; use OFFLINE=1 for a local-only run"
 	@echo "make translate-local fill core translations with pinned local NLLB-200 / CTranslate2"
-	@echo "make translate-lmstudio fill core translations with LM Studio TranslateGemma 12B; REDO=<method> translates fields of that method again, MIN_OBSERVATIONS=N adds labels used N+ times"
+	@echo "make translate-lmstudio fill core translations with LM Studio TranslateGemma 12B; REDO=<method> translates fields of that method again, MIN_OBSERVATIONS=N adds labels used N+ times, REDO_ALL=1 applies REDO to every label"
+	@echo "make prune-translations drop translation-memory rows the database no longer uses"
 	@echo "make docs       generate inventories, coverage tables and the data dictionary"
 	@echo "make notebook   execute and save docs/{en,hy,ru}/examples.ipynb"
 	@echo "make lab        open a notebook (LANG=en, hy or ru)"
@@ -72,10 +73,13 @@ translate-lmstudio:
 	$(if $(LMSTUDIO_FALLBACK_MODEL),-lms unload $(LMSTUDIO_FALLBACK_MODEL),)
 	lms load $(LMSTUDIO_MODEL) --parallel $(LMSTUDIO_WORKERS) --ttl 86400
 	$(if $(LMSTUDIO_FALLBACK_MODEL),lms load $(LMSTUDIO_FALLBACK_MODEL) --parallel 2 --ttl 86400,)
-	LMSTUDIO_MODEL=$(LMSTUDIO_MODEL) LMSTUDIO_FALLBACK_MODEL=$(LMSTUDIO_FALLBACK_MODEL) LMSTUDIO_URL=$(LMSTUDIO_URL) LMSTUDIO_WORKERS=$(LMSTUDIO_WORKERS) $(RUN) translate --lmstudio $(foreach method,$(REDO),--redo $(method)) $(if $(MIN_OBSERVATIONS),--min-observations $(MIN_OBSERVATIONS),)
+	LMSTUDIO_MODEL=$(LMSTUDIO_MODEL) LMSTUDIO_FALLBACK_MODEL=$(LMSTUDIO_FALLBACK_MODEL) LMSTUDIO_URL=$(LMSTUDIO_URL) LMSTUDIO_WORKERS=$(LMSTUDIO_WORKERS) $(RUN) translate --lmstudio $(foreach method,$(REDO),--redo $(method)) $(if $(MIN_OBSERVATIONS),--min-observations $(MIN_OBSERVATIONS),) $(if $(filter 1 true yes,$(REDO_ALL)),--redo-all-labels,)
 
 refresh-translations:
 	$(RUN) refresh-translations
+
+prune-translations:
+	$(RUN) prune-translations
 
 docs:
 	$(RUN) docs

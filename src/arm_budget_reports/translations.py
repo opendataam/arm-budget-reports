@@ -168,10 +168,11 @@ def compose_paths(records: dict[str, dict]) -> int:
     return composed
 
 
-def redo_methods(records: dict[str, dict], methods, in_scope=None) -> int:
+def redo_methods(records: dict[str, dict], methods, in_scope=None, cleared_ids: set | None = None) -> int:
     """Clear the core (or otherwise in-scope) fields that the given machine-translation methods produced, so they are translated again.
 
-    A method name ends with its language pair (``nllb200_ct2_int8_hy_en``); its target field is cleared.
+    A method name ends with its language pair (``nllb200_ct2_int8_hy_en``); its target field is cleared and the record's id is added
+    to ``cleared_ids`` when given.
     Hierarchical labels are cleared in the same languages and composed again from their components."""
     in_scope = in_scope or (lambda record: boolean(record.get("is_core")))
     cleared = 0
@@ -188,6 +189,8 @@ def redo_methods(records: dict[str, dict], methods, in_scope=None) -> int:
                 record["method"] = "+".join(parts)
                 languages.add(target)
                 cleared += 1
+                if cleared_ids is not None:
+                    cleared_ids.add(record["text_id"])
     for record in records.values():
         methods = str(record.get("method") or "").split("+")
         if " > " in record["source_text"] and (boolean(record.get("is_core")) or "composed_from_components" in methods):
@@ -210,8 +213,36 @@ def labels_used_by(min_observations: int) -> set[str]:
     return {row[0] for row in rows}
 
 
-def translate(offline: bool = False, local: bool = False, lmstudio: bool = False, redo=(), min_observations: int | None = None) -> dict:
-    """Fill missing translations of the core dictionary; ``min_observations`` adds the other labels used that often."""
+def prune_labels() -> dict:
+    """Drop translation-memory rows the database does not use: neither its labels nor components of its hierarchical labels.
+
+    Rows left by earlier extractions otherwise stay in ``labels.csv`` for good; a label that comes back is translated again."""
+    required = required_records()
+    memory = read_csv(LABELS_PATH)
+    keep = set(required)
+    for record in required.values():
+        if " > " not in record["source_text"]:
+            continue
+        for component in record["source_text"].split(" > "):
+            component = clean_text(component)
+            if component:
+                component_record = translation_record(component)
+                keep.add(component_record["text_id"] if component_record else make_text_id(component, "und"))
+    kept = {text_id: record for text_id, record in memory.items() if text_id in keep}
+    missing = len(required.keys() - memory.keys())
+    if missing:
+        raise RuntimeError(f"{missing} database labels are missing from {LABELS_PATH}; run translate --offline first")
+    write_labels(kept)
+    log.info("Kept %d of %d translation-memory rows", len(kept), len(memory))
+    return {"memory_texts": len(memory), "kept": len(kept), "removed": len(memory) - len(kept)}
+
+
+def translate(offline: bool = False, local: bool = False, lmstudio: bool = False, redo=(), min_observations: int | None = None,
+              redo_all_labels: bool = False) -> dict:
+    """Fill missing translations of the core dictionary; ``min_observations`` adds the other labels used that often.
+
+    ``redo_all_labels`` extends ``redo`` to every label of the database: outside the core and ``min_observations`` scope,
+    only the fields produced by the ``redo`` methods are translated again."""
     required = required_records()
     existing = translation_map()
     records = {text_id: {**record, "is_core": False} for text_id, record in existing.items() if text_id not in required}
@@ -253,12 +284,32 @@ def translate(offline: bool = False, local: bool = False, lmstudio: bool = False
                 records[record["text_id"]]["is_core"] = True
             else:
                 scope.add(record["text_id"])
+    redo_fields = {}
+    if redo and redo_all_labels:
+        candidates = set(required)
+        for text_id in required:  # hierarchical labels are composed from components that may be memory records only
+            source_text = records[text_id]["source_text"]
+            if " > " not in source_text:
+                continue
+            for component in source_text.split(" > "):
+                component_record = translation_record(clean_text(component))
+                if component_record is not None and component_record["text_id"] in records:
+                    candidates.add(component_record["text_id"])
+        for text_id in candidates:
+            record = records[text_id]
+            parts = set(str(record.get("method") or "").split("+"))
+            targets = {method.rsplit("_", 1)[-1] for method in redo if method in parts}
+            if targets and not in_scope(record) and " > " not in record["source_text"]:
+                redo_fields[text_id] = targets
+        scope.update(redo_fields)
+    redone = set()
     if redo:
-        log.info("Cleared %d translations made by %s", redo_methods(records, redo, in_scope), ", ".join(redo))
+        log.info("Cleared %d translations made by %s", redo_methods(records, redo, in_scope, redone), ", ".join(redo))
 
     pending = defaultdict(list)
     for record in records.values():
-        preserve_untranslatable(record)
+        if record["text_id"] not in redone:  # a redo translates the cleared fields again and keeps the others
+            preserve_untranslatable(record)
         if not in_scope(record):
             methods = {part for part in str(record.get("method") or "").split("+") if part and part != "translation_pending_retry"}
             record["method"] = "+".join(sorted(methods))
@@ -266,7 +317,7 @@ def translate(offline: bool = False, local: bool = False, lmstudio: bool = False
         if not in_scope(record) or " > " in record["source_text"]:
             continue
         for target in config.LANGUAGES:
-            if not record.get(target):
+            if not record.get(target) and target in redo_fields.get(text_id, config.LANGUAGES):
                 pending[record["source_lang"], target].append((text_id, record))
     total = sum(len(items) for items in pending.values())
     core_count = sum(boolean(record.get("is_core")) for record in required.values())
@@ -336,7 +387,7 @@ def translate(offline: bool = False, local: bool = False, lmstudio: bool = False
             if not in_scope(record):
                 continue
             for target in config.LANGUAGES:
-                if not record.get(target):
+                if not record.get(target) and target in redo_fields.get(text_id, config.LANGUAGES):
                     fallback[record["source_lang"], target].append((text_id, record))
         total += sum(len(items) for items in fallback.values())
         fill(fallback)
