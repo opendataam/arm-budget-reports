@@ -62,3 +62,38 @@ UNION ALL
 SELECT 'observation_lineage', CASE WHEN count(*) = 0 THEN 'PASS' ELSE 'ERROR' END,
        count(*)::VARCHAR || ' observations without raw cells'
 FROM budget_observation o LEFT JOIN raw_cell r USING (file_id, table_index, row_num, col_num) WHERE r.file_id IS NULL;
+;
+INSERT INTO qc_summary
+SELECT 'community_tables', 'PASS',
+       (SELECT count(*) FROM community_table)::VARCHAR || ' per-community tables (' ||
+       (SELECT string_agg(transfer_type || ' ' || n, ', ' ORDER BY transfer_type) FROM (SELECT transfer_type, count(*) AS n FROM community_table GROUP BY 1)) ||
+       ') in budget years ' || (SELECT min(budget_year) || '-' || max(budget_year) FROM community_table) || '; ' ||
+       (SELECT count(*) FROM dim_community)::VARCHAR || ' communities in ' || (SELECT count(DISTINCT marz_code) FROM dim_community)::VARCHAR || ' marzes; ' ||
+       count(*) FILTER (row_role = 'community')::VARCHAR || ' community rows, ' ||
+       count(*) FILTER (row_role = 'community' AND label_source <> 'cell')::VARCHAR || ' of them with a repaired PDF label (' ||
+       count(*) FILTER (label_source = 'joined')::VARCHAR || ' joined, ' || count(*) FILTER (label_source = 'split')::VARCHAR || ' split, ' ||
+       count(*) FILTER (label_source = 'matched')::VARCHAR || ' matched by amount, ' || count(*) FILTER (label_source = 'continued')::VARCHAR || ' continued, ' ||
+       count(*) FILTER (label_source = 'detail')::VARCHAR || ' from a programme line)'
+FROM community_row
+UNION ALL
+SELECT 'community_unlabelled_rows', CASE WHEN count(*) = 0 THEN 'PASS' ELSE 'WARN' END,
+       count(*)::VARCHAR || ' rows with non-zero amounts inside a marz but without a community name' ||
+       coalesce(': ' || string_agg(DISTINCT t.budget_year::VARCHAR || ' ' || t.transfer_type, ', '), '')
+FROM community_row r JOIN community_table t USING (file_id, table_index)
+WHERE r.row_role = 'unlabelled' AND r.marz_code IS NOT NULL
+  AND EXISTS (SELECT 1 FROM budget_observation o WHERE o.file_id = r.file_id AND o.table_index = r.table_index AND o.row_num = r.row_num AND o.value <> 0)
+UNION ALL
+SELECT 'community_totals', CASE WHEN count(*) FILTER (total_gap > 0) = 0 THEN 'PASS' ELSE 'WARN' END,
+       count(*) FILTER (total_gap IS NOT NULL)::VARCHAR || ' files print a grand total; ' ||
+       count(*) FILTER (total_gap > 0)::VARCHAR || ' do not add up beyond rounding' ||
+       coalesce(': ' || string_agg(budget_year::VARCHAR || ' ' || transfer_type || ' ' || original_filename || ' (' || round(total_gap, 1)::VARCHAR || ')', '; ' ORDER BY budget_year) FILTER (total_gap > 0), '')
+FROM (SELECT DISTINCT t.file_id, t.budget_year, t.transfer_type, t.total_gap, f.original_filename
+      FROM community_table t JOIN meta_file f USING (file_id) WHERE NOT t.is_report AND NOT t.is_partial AND f.duplicate_of_file_id IS NULL)
+UNION ALL
+SELECT 'community_annual', CASE WHEN count(*) FILTER (t.total_gap > 0) = 0 THEN 'PASS' ELSE 'WARN' END,
+       count(*)::VARCHAR || ' community-years in ' || count(DISTINCT a.budget_year || a.transfer_type)::VARCHAR || ' budget years and transfer types; ' ||
+       count(*) FILTER (a.source_spread_amd > 1000)::VARCHAR || ' where another file of the year differs by more than 1,000 AMD; ' ||
+       count(*) FILTER (a.unit_inferred)::VARCHAR || ' with the unit inferred; ' ||
+       count(*) FILTER (t.total_gap > 0)::VARCHAR || ' taken from a file that does not add up to its printed total'
+FROM v_community_transfer_annual a
+JOIN (SELECT file_id, max(total_gap) AS total_gap FROM community_table GROUP BY 1) t USING (file_id);

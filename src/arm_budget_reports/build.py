@@ -461,6 +461,8 @@ def build() -> None:
         insert(connection, "meta_file_title", titles + generated_title_records(titles, required_translations))
         connection.execute((config.SQL_DIR / "views.sql").read_text(encoding="utf-8"))
         connection.execute((config.SQL_DIR / "duplicates.sql").read_text(encoding="utf-8"))
+        from .communities import apply as build_communities
+        build_communities(connection)
         connection.execute((config.SQL_DIR / "qc.sql").read_text(encoding="utf-8"))
         errors = connection.execute("SELECT check_name, details FROM qc_summary WHERE status = 'ERROR'").fetchall()
         connection.close()

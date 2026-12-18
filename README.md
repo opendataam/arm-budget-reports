@@ -73,6 +73,17 @@ PY
 
 Use `v_budget_observation` for numeric analysis. It provides trilingual row and column labels, the unscaled `value`, `unit_code`, and a separate `value_amd` only for known monetary units. Do not sum rows without accounting for hierarchy, totals, revisions and repeated annexes: filter `NOT is_duplicate`, use `row_code`/`row_code_path` for classification levels, `reference_year`, `value_basis` and `period_type` for the column's period and basis (actual, approved, draft …), and `is_total` for printed totals. Exclude `family = 'methodology'`: the 2027 methodological instructions are blank templates (147 thousand observations, 87% of them zeros).
 
+## Communities and marzes
+
+The budget annexes that allocate transfers community by community (equalization dotations, 2008–2027; subventions from environmental fees; participatory budgeting subventions) are read into `dim_marz` (ten marzes and Yerevan, ISO 3166-2:AM codes), `dim_community` (community names transliterated into English and Russian) and `v_community_transfer`. `v_community_transfer_annual` gives one annual amount per community from one source file per year, and `v_marz_transfer_annual` sums it by marz. Community budgets themselves (revenue, spending, execution) are not published in this collection. Communities enlarged in 2016–2022 keep the id of the settlement of the same name; see [database design](docs/en/database.md#communities-and-marzes).
+
+```sql
+SELECT budget_year, marz_name_en, community_name_en, amount_amd
+FROM v_community_transfer_annual
+WHERE transfer_type = 'equalization_dotation' AND budget_year = 2026
+ORDER BY amount_amd DESC;
+```
+
 ## Jupyter
 
 - [Notebook in English](docs/en/examples.ipynb)

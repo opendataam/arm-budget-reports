@@ -4,6 +4,7 @@ import duckdb
 
 from . import config
 from .build import generated_title_records, insert, mark_core_translations, merge_translation
+from .communities import apply as build_communities
 from .translations import translation_map
 
 log = logging.getLogger(__name__)
@@ -47,6 +48,7 @@ def refresh_translations(allow_incomplete: bool = False) -> dict:
         connection.execute("DELETE FROM meta_file_title WHERE NOT is_official")
         insert(connection, "meta_file_title", generated)
         connection.execute((config.SQL_DIR / "views.sql").read_text(encoding="utf-8"))
+        community_summary = build_communities(connection)
         connection.execute("DELETE FROM qc_summary")
         connection.execute((config.SQL_DIR / "qc.sql").read_text(encoding="utf-8"))
         errors = connection.execute("SELECT check_name, details FROM qc_summary WHERE status = 'ERROR'").fetchall()
@@ -68,4 +70,4 @@ def refresh_translations(allow_incomplete: bool = False) -> dict:
     connection.close()
     log.info("Refreshed %d labels, including %d complete core labels, and %d generated titles", len(merged), core_count, len(generated))
     return {"translations": len(merged), "core_translations": core_count, "generated_titles": len(generated),
-            "incomplete_core": incomplete, "incomplete_noncore_with_fallback": noncore_incomplete}
+            "incomplete_core": incomplete, "incomplete_noncore_with_fallback": noncore_incomplete, **community_summary}

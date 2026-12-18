@@ -1,14 +1,14 @@
 {
-  "created_at": "2026-12-17T04:51:47+00:00",
+  "created_at": "2026-12-18T20:27:43+00:00",
   "duckdb": {
     "path": "arm_budget_reports.duckdb",
-    "size_bytes": 1712336896,
-    "sha256": "f57639c07df2d92569e12a3ae85a8740e4b02f123863a00e24e20fb52606bfcb"
+    "size_bytes": 1712861184,
+    "sha256": "2f2535763dde356ebd70b260857b3615225246aeafcba9958864c22b69f5dee5"
   },
   "compressed_duckdb": {
     "path": "arm_budget_reports.duckdb.zst",
-    "size_bytes": 209871443,
-    "sha256": "9db922f302d458f6c3e7e2871a8dd544af87477dd2101690b1f681b51dc26a96",
+    "size_bytes": 209381397,
+    "sha256": "d93b68443c9566297b0e880fa2c9d60c6ffc70d0fb41fedb5aeb4fc1b9c0d101",
     "compression": "zstd-19"
   },
   "objects": [
@@ -116,6 +116,231 @@
       ],
       "size_bytes": 38352020,
       "sha256": "89c65afc8efd2bb1a7236be42a466404c6372429ce2690b35cb71f8dbffc060a"
+    },
+    {
+      "name": "community_cell",
+      "kind": "table",
+      "rows": 160414,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "component",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_inferred",
+          "type": "BOOLEAN"
+        }
+      ],
+      "size_bytes": 83234,
+      "sha256": "070a12a144f351191cd6ce812b0e5bf9af32ae6b40c4d10bdce6be6ac27a6bdd"
+    },
+    {
+      "name": "community_row",
+      "kind": "table",
+      "rows": 26259,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "label_col",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "label_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_role",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 72397,
+      "sha256": "c7d6548621ca38938ebbd85be3ae41e53116270bc85fa0ea24698e31213cf452"
+    },
+    {
+      "name": "community_table",
+      "kind": "table",
+      "rows": 78,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "transfer_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_draft",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "n_marzes",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_communities",
+          "type": "INTEGER"
+        },
+        {
+          "name": "has_quarters",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_report",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_partial",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "total_gap",
+          "type": "DOUBLE"
+        }
+      ],
+      "size_bytes": 3495,
+      "sha256": "f3c23962a0428f79c7b4984d92dc7918e67d70056805989933509e34c19e4d03"
+    },
+    {
+      "name": "dim_community",
+      "kind": "table",
+      "rows": 947,
+      "columns": [
+        {
+          "name": "community_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "first_budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "last_budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_budget_years",
+          "type": "INTEGER"
+        }
+      ],
+      "size_bytes": 30768,
+      "sha256": "5e98dc75dc76d8b0ab21d59d3f7df7b564e33d71b89fa4d6d678e95a3f839fab"
+    },
+    {
+      "name": "dim_marz",
+      "kind": "table",
+      "rows": 11,
+      "columns": [
+        {
+          "name": "marz_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "full_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "full_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "full_name_ru",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 2175,
+      "sha256": "f27693dfd8bc1404c7068fcb9ceb2b30e87ebcc136ebd46d9a3261899ea10f22"
     },
     {
       "name": "dim_unit",
@@ -306,8 +531,8 @@
           "type": "BOOLEAN"
         }
       ],
-      "size_bytes": 16279,
-      "sha256": "ae9907468cf057d3019403867059659ab55c8afa39bc4e2a2efdbe41c2ce94ed"
+      "size_bytes": 16326,
+      "sha256": "5f9fd7e354aa51452cee340b19e17f61adcf4ac65852a3d4dc482fa31cd3f77c"
     },
     {
       "name": "meta_language",
@@ -496,7 +721,7 @@
     {
       "name": "qc_summary",
       "kind": "table",
-      "rows": 16,
+      "rows": 20,
       "columns": [
         {
           "name": "check_name",
@@ -511,8 +736,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 1436,
-      "sha256": "6861f66c176853a74d45f313a454f93306974f937100d82b036d33e2fdac3187"
+      "size_bytes": 1988,
+      "sha256": "bcef860effac5fdc5454aab2fb2c1d32e74ea3356230bb99538e210ded76a16e"
     },
     {
       "name": "raw_cell",
@@ -646,8 +871,8 @@
           "type": "BOOLEAN"
         }
       ],
-      "size_bytes": 18139403,
-      "sha256": "f1fa92da6b939cfa1aa63cc7d53e7f1b3edc6652a99cc4899f7f7c2f1358e0cd"
+      "size_bytes": 18124032,
+      "sha256": "d48428065ba412b47e0ee1ddfbb0e80705de73d6030d82bab865662169b324d9"
     },
     {
       "name": "v_budget_observation",
@@ -855,8 +1080,323 @@
           "type": "DOUBLE"
         }
       ],
-      "size_bytes": 102866062,
-      "sha256": "e6ce0fb389328108ada866c92ba55e69e573bf71a98575b1576c6eb335ecdfee"
+      "size_bytes": 102860442,
+      "sha256": "5dae1b241e29d9db067f5c086077ba430b4c9c43a652dbc75cb4df303aa499c7"
+    },
+    {
+      "name": "v_community_transfer",
+      "kind": "view",
+      "rows": 160414,
+      "columns": [
+        {
+          "name": "transfer_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_draft",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "has_quarters",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_report",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "is_partial",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "total_gap",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "row_role",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "label_source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "component",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "period_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reference_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "value_basis",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_label_original",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_label_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_label_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_label_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_inferred",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "value_amd",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "is_duplicate",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ext",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "original_filename",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "archive_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "table_title",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 1269757,
+      "sha256": "4ecba1b3c82861bd0213932bf5c35df850a1c251882172d155436ac26c353ef0"
+    },
+    {
+      "name": "v_community_transfer_annual",
+      "kind": "view",
+      "rows": 12155,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_draft",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "transfer_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "community_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "amount",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "unit_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unit_inferred",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "amount_amd",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "n_rows",
+          "type": "BIGINT"
+        },
+        {
+          "name": "n_sources",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_spread_amd",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "original_filename",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 221430,
+      "sha256": "24f6f4c28f71b28ca53f4eb5f836a58e62656871ba1832d0aa7b8b1d30423aa3"
+    },
+    {
+      "name": "v_marz_transfer_annual",
+      "kind": "view",
+      "rows": 316,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "transfer_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "marz_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "n_communities",
+          "type": "BIGINT"
+        },
+        {
+          "name": "amount_amd",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "is_draft",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "unit_inferred",
+          "type": "BOOLEAN"
+        }
+      ],
+      "size_bytes": 5848,
+      "sha256": "032c8e2c04ff9e62630398d24d919406e3be33d09caafdaf8b5aa3c5f670a7ea"
     },
     {
       "name": "v_source_file",
@@ -980,8 +1520,8 @@
           "type": "INTEGER"
         }
       ],
-      "size_bytes": 248705,
-      "sha256": "c321b3cb4299e85a384cfe242b304638a705be9a6add63b16f2b3ca245f9176d"
+      "size_bytes": 248702,
+      "sha256": "854692f48c10426dac42e9049e50311c4232590626d94f4d9211dc4ff78fb890"
     },
     {
       "name": "v_text_block",
@@ -1073,8 +1613,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 63797230,
-      "sha256": "96ed0d2cd1542e38af7284327e7f74bca407e42e1501f6923baff243029d8205"
+      "size_bytes": 63797222,
+      "sha256": "23b72faacdf0ca7996b498ca6479b35113c1342a5b30755b7596ae2185693f19"
     }
   ]
 }

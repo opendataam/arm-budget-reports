@@ -42,6 +42,8 @@ Machine output is a starting point, not reviewed terminology. The required scope
 
 Official parallel titles from the Ministry are retained independently in `meta_file_title`. Proper names and long narrative are not automatically presented as reviewed translations.
 
+Community and marz names in the per-community tables are transliterated by `toponyms.py`. To fix a name, add its Armenian form with the English and Russian forms to `data/translations/toponyms.csv`; a former-district qualifier is entered as «Աշտարակի շրջ.» with its adjectival Russian form («Аштаракский район»). `communities.py` runs at the end of `make build` and `make refresh-translations`, so a refresh applies the change.
+
 ## Adding a parser
 
 Keep extraction and normalization separate. An extractor should produce source tables/cells and ordered text blocks without budget-specific assumptions. `tables.py` assigns label context, periods, units and observations. Add comments to `sql/schema.sql` for every new object, expose user-facing lineage in a view, extend `qc.sql`, regenerate documentation and execute all notebooks.

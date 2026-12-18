@@ -1,6 +1,6 @@
 [project]
 name = "arm-budget-reports"
-version = "0.3.3"
+version = "0.4.0"
 description = "Reproducible collector and trilingual DuckDB database of Armenian state budget documents"
 readme = "README.md"
 license = "MIT"
